@@ -6,7 +6,6 @@ Este proyecto consiste en el desarrollo de un sistema de gestión para una cafet
 
 El sistema permite almacenar y organizar la información mediante una base de datos MySQL, así como realizar diferentes operaciones a través de una API desarrollada con FastAPI.
 
-Además, incluye consultas SQL que permiten obtener información importante sobre las ventas, los productos más vendidos, los clientes y el desempeño de los empleados.
 
 ### 1.1 Objetivo
 
@@ -28,7 +27,6 @@ La base de datos está formada por cinco tablas relacionadas entre sí mediante 
 
 ### 2.2 Relaciones entre las tablas
 
-| Relación | Cardinalidad | Descripción |
 |---|---|---|
 | clientes → pedidos | 1:N | Un cliente puede realizar varios pedidos. |
 | empleados → pedidos | 1:N | Un empleado puede atender varios pedidos. |
@@ -41,7 +39,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: clientes
 
-| Campo | Tipo de dato | Descripción |
+
 |---|---|---|
 | id_cliente | INT | Identificador único del cliente (PK). |
 | nombre | VARCHAR(100) | Nombre del cliente. |
@@ -50,7 +48,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: empleados
 
-| Campo | Tipo de dato | Descripción |
+
 |---|---|---|
 | id_empleado | INT | Identificador único del empleado (PK). |
 | nombre | VARCHAR(100) | Nombre del empleado. |
@@ -58,7 +56,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: productos
 
-| Campo | Tipo de dato | Descripción |
+
 |---|---|---|
 | id_producto | INT | Identificador único del producto (PK). |
 | nombre | VARCHAR(100) | Nombre del producto. |
@@ -67,7 +65,6 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: pedidos
 
-| Campo | Tipo de dato | Descripción |
 |---|---|---|
 | id_pedido | INT | Identificador único del pedido (PK). |
 | id_cliente | INT | Identificador del cliente (FK). |
@@ -76,7 +73,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: detalle_pedido
 
-| Campo | Tipo de dato | Descripción |
+
 |---|---|---|
 | id_detalle | INT | Identificador único del detalle (PK). |
 | id_pedido | INT | Identificador del pedido (FK). |
@@ -88,7 +85,6 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 Las siguientes consultas se encuentran en el archivo `data/03_consultas.sql`. Se pueden ejecutar directamente en phpMyAdmin o en cualquier cliente compatible con MySQL.
 
-Las primeras cuatro consultas son básicas, mientras que las consultas restantes utilizan relaciones entre tablas, funciones de agregación y agrupaciones.
 
 ### 3.1 Mostrar todos los clientes
 
@@ -198,7 +194,7 @@ Utiliza `LEFT JOIN` junto con `WHERE IS NULL` para identificar los productos que
 
 El sistema incluye diez consultas disponibles mediante la ruta `/consultas`. Estas permiten obtener información útil para la administración y el análisis de las operaciones de la cafetería.
 
-| N.º | Método y endpoint | Descripción |
+
 |---|---|---|
 | 1 | `GET /consultas/productos-mas-vendidos` | Muestra los cinco productos más vendidos. |
 | 2 | `GET /consultas/ventas-por-dia` | Consulta las ventas totales por día. |
@@ -236,7 +232,7 @@ docker compose ps
 
 ### 5.4 Servicios disponibles
 
-| Servicio | URL | Descripción |
+
 |---|---|---|
 | API (FastAPI) | http://localhost:8001 | Acceso a la API REST. |
 | Swagger | http://localhost:8001/docs | Documentación interactiva para probar los endpoints. |
@@ -253,8 +249,4 @@ docker compose down -v
 docker compose up -d --build
 ```
 
-## 7. Conclusión
 
-El desarrollo de este proyecto permitió integrar una base de datos relacional con una API para administrar las operaciones de una cafetería. Mediante MySQL se organizaron los datos en tablas relacionadas, mientras que FastAPI permitió realizar operaciones y consultas sobre la información almacenada.
-
-Además, el uso de Docker facilitó la ejecución de los diferentes servicios y la organización del entorno de desarrollo. Las consultas SQL y los endpoints implementados permiten obtener información útil para el seguimiento de pedidos, productos, clientes y ventas.
