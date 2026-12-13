@@ -1,0 +1,68 @@
+services:
+  # --- CONTENEDOR DE BASE DE DATOS (MYSQL 8.0) ---
+  db:
+    image: mysql:8.0
+    container_name: cafeteria_mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root_password_2026}
+      MYSQL_DATABASE: cafeteria
+    ports:
+      - "3386:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./data/:/data
+      - ./init/:/docker-entrypoint-initdb.d
+    networks:
+      - cafeteria-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # --- CONTENEDOR DE ADMINISTRACION (PHPMYADMIN) ---
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: cafeteria_phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: ${DB_PASSWORD:-root_password_2026}
+    ports:
+      - "8180:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cafeteria-network
+
+  # --- API (FASTAPI) ---
+  api:
+    build: .
+    container_name: cafeteria_api
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-root_password_2026}
+      DB_NAME: cafeteria
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cafeteria-network
+
+# --- VOLUMENES ---
+volumes:
+  mysql_data:
+
+    # --- RED ---
+networks:
+  cafeteria-network:
+    driver: bridge
