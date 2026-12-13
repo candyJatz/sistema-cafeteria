@@ -57,12 +57,8 @@ services:
         condition: service_healthy
     networks:
       - cafeteria-network
-
-# --- VOLUMENES ---
 volumes:
   mysql_data:
-
-    # --- RED ---
 networks:
   cafeteria-network:
     driver: bridge

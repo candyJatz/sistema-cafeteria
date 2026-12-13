@@ -1,4 +1,4 @@
-Sistema de Gestión de una Cafetería
+### Sistema de Gestión de una Cafetería
 
 1. ------Descripción del proyecto ----------
 
@@ -12,6 +12,10 @@ Desarrollar un sistema que permita administrar las operaciones principales de un
 2. ---- Modelo entidad-relación -------
 
 La base de datos está formada por cinco tablas relacionadas entre sí mediante claves primarias (PK) y claves foráneas (FK)
+
+![Modelo entidad-relación](Model/modelo_E-R.png)
+
+### Descripción de las tablas
 
 #clientes: almacena la información de los clientes, como nombre, teléfono y correo electrónico
 
@@ -33,7 +37,46 @@ productos -> detalle_pedido: relación uno a muchos (1:N)
 
 
 
-3. Consultas SQL (03_consultas.sql)
+1. Tabla clientes
+
+id_cliente	INT	            Identificador único del cliente (PK)
+nombre	    VARCHAR(100)	Nombre del cliente
+telefono	VARCHAR(15)	    Numero telefónico
+correo	   VARCHAR(100)	     Correo electrónico
+
+2. Tabla empleados
+
+id_empleado	 INT	         Identificador único del empleado (PK)
+nombre	   VARCHAR(100)	    Nombre del empleado
+puesto	   VARCHAR(50)	   Puesto que desempeña
+
+3. Tabla productos
+
+id_producto	 INT	I       dentificador único del producto (PK)
+nombre	    VARCHAR(100)	Nombre del producto
+precio	    DECIMAL(10,2)	Precio del producto
+categoria   VARCHAR(50)	    Categoría a la que pertenece
+
+4. Tabla pedidos
+
+id_pedido	INT	   Identificador único del pedido (PK)
+id_cliente	INT	   Identificador del cliente (FK)
+id_empleado	INT	   Identificador del empleado (FK)
+fecha	  DATETIME	Fecha y hora en que se realizó el pedido
+
+5. Tabla detalle_pedido
+
+id_detalle	INT	Identificador único del detalle (PK)
+id_pedido	INT	Identificador del pedido (FK)
+id_producto	INT	Identificador del producto (FK)
+cantidad	INT	Cantidad de productos solicitados
+precio_unitario	DECIMAL(10,2)	Precio de cada unidad del producto
+
+
+
+
+
+### 3. Consultas SQL (03_consultas.sql)
 
 Estas consultas se pueden ejecutar directamente en phpMyAdmin o en cualquier cliente MySQL. Del 1 al 4 son consultas básicas; del 5 al 10 usan JOIN, funciones de agregación y agrupaciones.
 
@@ -122,7 +165,7 @@ WHERE dp.id_producto IS NULL;
 
 El LEFT JOIN + WHERE ... IS NULL encuentra los productos que no tienen ningún renglón en detalle_pedido. Con los datos de prueba actuales todos los productos se han vendido, así que el resultado es vacío
 
-4. Consultas de la API  (/consultas)
+### 4. Consultas de la API  (/consultas)
 
 El sistema incluye diez consultas que permiten obtener información útil para la administración de la cafeteria
 
@@ -136,15 +179,6 @@ El sistema incluye diez consultas que permiten obtener información útil para l
 8	GET /consultas/pedidos-sobre-promedio	Pedidos cuyo total supera el promedio
 9	GET /consultas/productos-sin-ventas	Productos que nunca se han vendido
 10	GET /consultas/ventas-por-mes	Ventas agrupadas por mes
-
-
-
-
-
-
-
-
-
 
 
 
