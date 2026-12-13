@@ -1,141 +1,158 @@
-### Sistema de Gestión de una Cafetería
+# Sistema de Gestión de una Cafetería
 
-1. ------Descripción del proyecto ----------
+## 1. Descripción del proyecto
 
-Este proyecto consistio en el desarrollo de un sistema de gestión para una cafetería, enfocado en el registro y administración de clientes, empleados, productos y pedidos, lo cual el sistema nos permitio alamacenar con una facilidad la informacion  en una base de datos MySQL y realizar operaciones mediante una API desarrollada con FastAPI. También incluye consultas SQL para obtener información importante sobre las ventas, los productos más vendidos, los clientes y el desempeño de los empleados.
+Este proyecto consiste en el desarrollo de un sistema de gestión para una cafetería, enfocado en el registro y la administración de clientes, empleados, productos y pedidos.
 
+El sistema permite almacenar y organizar la información mediante una base de datos MySQL, así como realizar diferentes operaciones a través de una API desarrollada con FastAPI.
 
-Objetivo
+Además, incluye consultas SQL que permiten obtener información importante sobre las ventas, los productos más vendidos, los clientes y el desempeño de los empleados.
 
-Desarrollar un sistema que permita administrar las operaciones principales de una cafetería mediante una base de datos  y una API que facilite la consulta, creación, actualización y eliminación de registros.
+### 1.1 Objetivo
 
-2. ---- Modelo entidad-relación -------
+Desarrollar un sistema que permita administrar las operaciones principales de una cafetería mediante una base de datos y una API que facilite la consulta, creación, actualización y eliminación de registros.
 
-La base de datos está formada por cinco tablas relacionadas entre sí mediante claves primarias (PK) y claves foráneas (FK)
+## 2. Modelo entidad-relación
+
+La base de datos está formada por cinco tablas relacionadas entre sí mediante claves primarias (PK) y claves foráneas (FK).
 
 ![Modelo entidad-relación](Model/modelo_E-R.png)
 
-### Descripción de las tablas
+### 2.1 Descripción de las tablas
 
-#clientes: almacena la información de los clientes, como nombre, teléfono y correo electrónico
+- **clientes:** almacena la información de los clientes, como nombre, teléfono y correo electrónico.
+- **empleados:** contiene los datos de los empleados y el puesto que desempeñan.
+- **productos:** almacena los productos disponibles en la cafetería, incluyendo su nombre, precio y categoría.
+- **pedidos:** registra los pedidos realizados, relacionando al cliente que los solicita y al empleado que los atiende.
+- **detalle_pedido:** almacena los productos incluidos en cada pedido, su cantidad y precio unitario.
 
-#empleados: contiene los datos de los empleados y su puesto
-
-#productos: almacena los productos disponibles en la cafetería, incluyendo su nombre, precio y categoría
-
-#pedidos: registra los pedidos realizados, relacionando al cliente que lo solicita y al empleado que lo atiende
-
-#detalle_pedido: almacena los productos incluidos en cada pedido, su cantidad y precio unitario
+### 2.2 Relaciones entre las tablas
 
 
-Relaciones entre las tablas
+| clientes → pedidos | 1:N | Un cliente puede realizar varios pedidos. |
+| empleados → pedidos | 1:N | Un empleado puede atender varios pedidos. |
+| pedidos → detalle_pedido | 1:N | Un pedido puede contener varios productos. |
+| productos → detalle_pedido | 1:N | Un producto puede aparecer en diferentes pedidos. |
 
-clientes -> pedidos: relación uno a muchos (1:N)
-empleados -> pedidos: relación uno a muchos (1:N)
-pedidos -> detalle_pedido: relación uno a muchos (1:N)
-productos -> detalle_pedido: relación uno a muchos (1:N)
+### 2.3 Definición de tipos de datos
 
+A continuación, se muestran los campos y tipos de datos utilizados en cada tabla.
 
+#### Tabla: clientes
 
-1. Tabla clientes
+| id_cliente | INT | Identificador único del cliente (PK). |
+| nombre | VARCHAR(100) | Nombre del cliente. |
+| telefono | VARCHAR(15) | Número telefónico. |
+| correo | VARCHAR(100) | Correo electrónico. |
 
-id_cliente	INT	            Identificador único del cliente (PK)
-nombre	    VARCHAR(100)	Nombre del cliente
-telefono	VARCHAR(15)	    Numero telefónico
-correo	   VARCHAR(100)	     Correo electrónico
+#### Tabla: empleados
 
-2. Tabla empleados
+| id_empleado | INT | Identificador único del empleado (PK). |
+| nombre | VARCHAR(100) | Nombre del empleado. |
+| puesto | VARCHAR(50) | Puesto que desempeña. |
 
-id_empleado	 INT	         Identificador único del empleado (PK)
-nombre	   VARCHAR(100)	    Nombre del empleado
-puesto	   VARCHAR(50)	   Puesto que desempeña
-
-3. Tabla productos
-
-id_producto	 INT	I       dentificador único del producto (PK)
-nombre	    VARCHAR(100)	Nombre del producto
-precio	    DECIMAL(10,2)	Precio del producto
-categoria   VARCHAR(50)	    Categoría a la que pertenece
-
-4. Tabla pedidos
-
-id_pedido	INT	   Identificador único del pedido (PK)
-id_cliente	INT	   Identificador del cliente (FK)
-id_empleado	INT	   Identificador del empleado (FK)
-fecha	  DATETIME	Fecha y hora en que se realizó el pedido
-
-5. Tabla detalle_pedido
-
-id_detalle	INT	Identificador único del detalle (PK)
-id_pedido	INT	Identificador del pedido (FK)
-id_producto	INT	Identificador del producto (FK)
-cantidad	INT	Cantidad de productos solicitados
-precio_unitario	DECIMAL(10,2)	Precio de cada unidad del producto
+#### Tabla: productos
 
 
+| id_producto | INT | Identificador único del producto (PK). |
+| nombre | VARCHAR(100) | Nombre del producto. |
+| precio | DECIMAL(10,2) | Precio del producto. |
+| categoria | VARCHAR(50) | Categoría a la que pertenece. |
+
+#### Tabla: pedidos
 
 
+| id_pedido | INT | Identificador único del pedido (PK). |
+| id_cliente | INT | Identificador del cliente (FK). |
+| id_empleado | INT | Identificador del empleado (FK). |
+| fecha | DATETIME | Fecha y hora en que se realizó el pedido. |
 
-### 3. Consultas SQL (03_consultas.sql)
+#### Tabla: detalle_pedido
 
-Estas consultas se pueden ejecutar directamente en phpMyAdmin o en cualquier cliente MySQL. Del 1 al 4 son consultas básicas; del 5 al 10 usan JOIN, funciones de agregación y agrupaciones.
 
-1. Mostrar todos los clientes
+| id_detalle | INT | Identificador único del detalle (PK). |
+| id_pedido | INT | Identificador del pedido (FK). |
+| id_producto | INT | Identificador del producto (FK). |
+| cantidad | INT | Cantidad de productos solicitados. |
+| precio_unitario | DECIMAL(10,2) | Precio de cada unidad del producto. |
 
+## 3. Consultas SQL
+
+Las siguientes consultas se encuentran en el archivo `data/03_consultas.sql`. Se pueden ejecutar directamente en phpMyAdmin o en cualquier cliente compatible con MySQL.
+
+Las primeras cuatro consultas son básicas, mientras que las consultas restantes utilizan relaciones entre tablas, funciones de agregación y agrupaciones.
+
+### 3.1 Mostrar todos los clientes
+
+```sql
 SELECT * FROM clientes;
+```
 
-Devuelve todos los registros y columnas de la tabla clientes
+Devuelve todos los registros y columnas de la tabla `clientes`.
 
-2. Mostrar todos los productos
+### 3.2 Mostrar todos los productos
 
+```sql
 SELECT * FROM productos;
+```
 
-Lista el catálogo completo de productos con su precio y categorí
+Muestra el catálogo completo de productos, incluyendo sus precios y categorías.
 
-3. Consultar productos de una categoría
+### 3.3 Consultar productos de una categoría
 
+```sql
 SELECT nombre, precio, categoria
 FROM productos
 WHERE categoria = 'Bebidas';
+```
 
-Filtra con WHERE y muestra solo los productos de la categoría Bebidas
+Utiliza `WHERE` para filtrar y mostrar únicamente los productos pertenecientes a la categoría Bebidas.
 
-4. Mostrar productos ordenados por precio
+### 3.4 Mostrar productos ordenados por precio
 
+```sql
 SELECT nombre, precio
 FROM productos
 ORDER BY precio DESC;
+```
 
-Ordena los productos del más caro al más barato con ORDER BY ... DES
+Ordena los productos del precio más alto al más bajo mediante `ORDER BY DESC`.
 
-5. Consultar los pedidos con el nombre del cliente
+### 3.5 Consultar los pedidos con el nombre del cliente
 
+```sql
 SELECT p.id_pedido, c.nombre AS cliente, p.fecha
 FROM pedidos p
 INNER JOIN clientes c ON p.id_cliente = c.id_cliente;
+```
 
-Une pedidos con clientes mediante INNER JOIN para mostrar el nombre del cliente en lugar de solo su ID
+Relaciona las tablas `pedidos` y `clientes` mediante `INNER JOIN`, permitiendo mostrar el nombre del cliente en lugar de únicamente su identificador.
 
-6. Mostrar los pedidos con el empleado que los atendio
+### 3.6 Mostrar los pedidos con el empleado que los atendió
 
+```sql
 SELECT p.id_pedido, c.nombre AS cliente, e.nombre AS empleado, p.fecha
 FROM pedidos p
 INNER JOIN clientes c ON p.id_cliente = c.id_cliente
 INNER JOIN empleados e ON p.id_empleado = e.id_empleado;
+```
 
-Une tres tablas (pedidos, clientes, empleados) para ver quien compro y quien atendio cada pedido
+Relaciona tres tablas para identificar qué cliente realizó cada pedido y qué empleado fue responsable de atenderlo.
 
-7. Calcular el total de cada pedido
+### 3.7 Calcular el total de cada pedido
 
+```sql
 SELECT dp.id_pedido,
        SUM(dp.cantidad * dp.precio_unitario) AS total_pedido
 FROM detalle_pedido dp
 GROUP BY dp.id_pedido;
+```
 
-Multiplica cantidad por precio en cada renglon y los suma por pedido con SUM y GROUP BY
+Multiplica la cantidad por el precio unitario de cada producto y suma los resultados para obtener el total de cada pedido mediante `SUM` y `GROUP BY`.
 
-8. Mostrar el detalle completo de los pedidos
+### 3.8 Mostrar el detalle completo de los pedidos
 
+```sql
 SELECT p.id_pedido, c.nombre AS cliente, pr.nombre AS producto,
        dp.cantidad, dp.precio_unitario,
        (dp.cantidad * dp.precio_unitario) AS subtotal
@@ -143,70 +160,85 @@ FROM detalle_pedido dp
 INNER JOIN pedidos p ON dp.id_pedido = p.id_pedido
 INNER JOIN clientes c ON p.id_cliente = c.id_cliente
 INNER JOIN productos pr ON dp.id_producto = pr.id_producto;
+```
 
-Combina cuatro tablas para obtener, renglón por renglón, qué cliente pidió qué producto, en qué cantidad y con qué subtotal
-Funciona como un "ticket" de todos los pedidos
+Combina cuatro tablas para mostrar qué cliente solicitó cada producto, la cantidad, el precio unitario y el subtotal correspondiente. Funciona como un detalle de los pedidos realizados.
 
-9. Consultar cuántos pedidos ha realizado cada cliente
-sql
+### 3.9 Consultar cuántos pedidos ha realizado cada cliente
+
+```sql
 SELECT c.id_cliente, c.nombre, COUNT(p.id_pedido) AS total_pedidos
 FROM clientes c
 LEFT JOIN pedidos p ON c.id_cliente = p.id_cliente
 GROUP BY c.id_cliente, c.nombre;
+```
 
-Usa LEFT JOIN para que aparezcan también los clientes sin pedidos (con 0). COUNT cuenta los pedidos de cada cliente
+Utiliza `LEFT JOIN` para incluir a todos los clientes, incluso aquellos que no han realizado pedidos. La función `COUNT` permite contar los pedidos de cada cliente.
 
-10. Mostrar los productos que nunca se han vendido
-sql
+### 3.10 Mostrar los productos que nunca se han vendido
+
+```sql
 SELECT pr.id_producto, pr.nombre, pr.precio
 FROM productos pr
 LEFT JOIN detalle_pedido dp ON pr.id_producto = dp.id_producto
 WHERE dp.id_producto IS NULL;
+```
 
-El LEFT JOIN + WHERE ... IS NULL encuentra los productos que no tienen ningún renglón en detalle_pedido. Con los datos de prueba actuales todos los productos se han vendido, así que el resultado es vacío
+Utiliza `LEFT JOIN` junto con `WHERE IS NULL` para identificar los productos que no aparecen en ningún detalle de pedido. Con los datos de prueba actuales, todos los productos se han vendido, por lo que el resultado es vacío.
 
-### 4. Consultas de la API  (/consultas)
+## 4. Consultas de la API
 
-El sistema incluye diez consultas que permiten obtener información útil para la administración de la cafeteria
-
-1	GET /consultas/productos-mas-vendidos	Top 5 productos mas vendidos
-2	GET /consultas/ventas-por-dia	Ventas totales por dia
-3	GET /consultas/mejores-clientes	Top 5 clientes que mas gastan
-4	GET /consultas/ventas-por-empleado	Desempeño de cada empleado
-5	GET /consultas/ingresos-por-categoria	Ingresos por categoría de producto
-6	GET /consultas/ticket/{id_pedido}	Ticket completo de un pedido
-7	GET /consultas/clientes-sin-pedidos	Clientes que nunca han comprado
-8	GET /consultas/pedidos-sobre-promedio	Pedidos cuyo total supera el promedio
-9	GET /consultas/productos-sin-ventas	Productos que nunca se han vendido
-10	GET /consultas/ventas-por-mes	Ventas agrupadas por mes
+El sistema incluye diez consultas disponibles mediante la ruta `/consultas`. Estas permiten obtener información útil para la administración y el análisis de las operaciones de la cafetería.
 
 
+ `GET /consultas/productos-mas-vendidos` | Muestra los cinco productos más vendidos. |
+ `GET /consultas/ventas-por-dia` | Consulta las ventas totales por día. |
+ `GET /consultas/mejores-clientes` | Muestra los cinco clientes que más gastan. |
+ `GET /consultas/ventas-por-empleado` | Consulta el desempeño de cada empleado. |
+ `GET /consultas/ingresos-por-categoria` | Muestra los ingresos por categoría de producto. |
+ `GET /consultas/ticket/{id_pedido}` | Obtiene el ticket completo de un pedido. |
+ `GET /consultas/clientes-sin-pedidos` | Consulta los clientes que nunca han comprado. |
+ `GET /consultas/pedidos-sobre-promedio` | Muestra los pedidos cuyo total supera el promedio. |
+`GET /consultas/productos-sin-ventas` | Consulta los productos que nunca se han vendido. |
+`GET /consultas/ventas-por-mes` | Muestra las ventas agrupadas por mes. |
 
+## 5. Ejecución del proyecto
 
-4. ----------------Como ejecutar el proyecto
+Para ejecutar el proyecto es necesario tener instalado Docker Desktop y Git.
 
-# 1. Clonar el repositorio
-git clone <URL-DEL-REPOSITORIO>
-cd <carpeta-del-proyecto>
+### 5.1 Clonar el repositorio
 
-# 2. Levantar los contenedores
+```bash
+git clone https://github.com/candyJatz/sistema-cafeteria.git
+cd sistema-cafeteria
+```
+
+### 5.2 Construir e iniciar los contenedores
+
+```bash
 docker compose up -d --build
+```
 
-# 3. Ver que todo esté corriendo
+### 5.3 Verificar que los contenedores estén funcionando
+
+```bash
 docker compose ps
+```
 
---------------------------------------------------------------------------------------------------
-Servicios disponibles
-Servicio|	               URL | Puerto	                         | Descripción
-API (FastAPI)	          http://localhost:8001	                      API REST
- interactiva (Swagger)	  http://localhost:8001/docs	               Probar todos los endpoints
-phpMyAdmin          	   http://localhost:8180	                    Administrar la base de datos
+### 5.4 Servicios disponibles
 
+| API (FastAPI) | http://localhost:8001 | Acceso a la API REST. |
+| Swagger | http://localhost:8001/docs | Documentación interactiva para probar los endpoints. |
+| phpMyAdmin | http://localhost:8180 | Administración de la base de datos MySQL. |
 
+## 6. Reiniciar la base de datos desde cero
 
-4.1- Reiniciar la base de datos desde cero
-Si se cambia los scripts de init/, hay que borrar el volumen para que se vuelvan a ejecutar:
+Si se modifican los scripts de inicialización ubicados en la carpeta `init/`, es necesario eliminar los contenedores y el volumen de la base de datos para que los scripts se ejecuten nuevamente.
 
-#bash
-#docker compose down -v
-#docker compose up -d --build
+**Importante:** el comando `docker compose down -v` elimina los volúmenes asociados al proyecto, por lo que se perderán los datos almacenados en ellos.
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
+
