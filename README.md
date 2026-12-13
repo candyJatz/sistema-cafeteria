@@ -13,11 +13,15 @@ Desarrollar un sistema que permita administrar las operaciones principales de un
 
 La base de datos está formada por cinco tablas relacionadas entre sí mediante claves primarias (PK) y claves foráneas (FK)
 
-clientes: almacena la información de los clientes, como nombre, teléfono y correo electrónico
-empleados: contiene los datos de los empleados y su puesto
-productos: almacena los productos disponibles en la cafetería, incluyendo su nombre, precio y categoría
-pedidos: registra los pedidos realizados, relacionando al cliente que lo solicita y al empleado que lo atiende
-detalle_pedido: almacena los productos incluidos en cada pedido, su cantidad y precio unitario
+#clientes: almacena la información de los clientes, como nombre, teléfono y correo electrónico
+
+#empleados: contiene los datos de los empleados y su puesto
+
+#productos: almacena los productos disponibles en la cafetería, incluyendo su nombre, precio y categoría
+
+#pedidos: registra los pedidos realizados, relacionando al cliente que lo solicita y al empleado que lo atiende
+
+#detalle_pedido: almacena los productos incluidos en cada pedido, su cantidad y precio unitario
 
 
 Relaciones entre las tablas
@@ -169,6 +173,6 @@ phpMyAdmin          	   http://localhost:8180	                    Administrar la
 4.1- Reiniciar la base de datos desde cero
 Si se cambia los scripts de init/, hay que borrar el volumen para que se vuelvan a ejecutar:
 
-# 1. bash
-# 2. docker compose down -v
-# 3. docker compose up -d --build
+#bash
+#docker compose down -v
+#docker compose up -d --build
