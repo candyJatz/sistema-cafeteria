@@ -169,6 +169,6 @@ phpMyAdmin          	   http://localhost:8180	                    Administrar la
 4.1- Reiniciar la base de datos desde cero
 Si se cambia los scripts de init/, hay que borrar el volumen para que se vuelvan a ejecutar:
 
-bash
-docker compose down -v
-docker compose up -d --build
+# 1. bash
+# 2. docker compose down -v
+# 3. docker compose up -d --build
