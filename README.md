@@ -3,7 +3,6 @@
 ## 1. Descripción del proyecto
 
 Este proyecto consiste en el desarrollo de un sistema de gestión para una cafetería, enfocado en el registro y la administración de clientes, empleados, productos y pedidos.
-
 El sistema permite almacenar y organizar la información mediante una base de datos MySQL, así como realizar diferentes operaciones a través de una API desarrollada con FastAPI.
 
 
@@ -27,6 +26,7 @@ La base de datos está formada por cinco tablas relacionadas entre sí mediante 
 
 ### 2.2 Relaciones entre las tablas
 
+| Relación | Cardinalidad | Descripción |
 |---|---|---|
 | clientes → pedidos | 1:N | Un cliente puede realizar varios pedidos. |
 | empleados → pedidos | 1:N | Un empleado puede atender varios pedidos. |
@@ -39,7 +39,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: clientes
 
-
+| Campo | Tipo de dato | Descripción |
 |---|---|---|
 | id_cliente | INT | Identificador único del cliente (PK). |
 | nombre | VARCHAR(100) | Nombre del cliente. |
@@ -48,7 +48,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: empleados
 
-
+| Campo | Tipo de dato | Descripción |
 |---|---|---|
 | id_empleado | INT | Identificador único del empleado (PK). |
 | nombre | VARCHAR(100) | Nombre del empleado. |
@@ -56,7 +56,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: productos
 
-
+| Campo | Tipo de dato | Descripción |
 |---|---|---|
 | id_producto | INT | Identificador único del producto (PK). |
 | nombre | VARCHAR(100) | Nombre del producto. |
@@ -65,6 +65,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: pedidos
 
+| Campo | Tipo de dato | Descripción |
 |---|---|---|
 | id_pedido | INT | Identificador único del pedido (PK). |
 | id_cliente | INT | Identificador del cliente (FK). |
@@ -73,7 +74,7 @@ A continuación, se muestran los campos y tipos de datos utilizados en cada tabl
 
 #### Tabla: detalle_pedido
 
-
+| Campo | Tipo de dato | Descripción |
 |---|---|---|
 | id_detalle | INT | Identificador único del detalle (PK). |
 | id_pedido | INT | Identificador del pedido (FK). |
@@ -194,7 +195,7 @@ Utiliza `LEFT JOIN` junto con `WHERE IS NULL` para identificar los productos que
 
 El sistema incluye diez consultas disponibles mediante la ruta `/consultas`. Estas permiten obtener información útil para la administración y el análisis de las operaciones de la cafetería.
 
-
+| N.º | Método y endpoint | Descripción |
 |---|---|---|
 | 1 | `GET /consultas/productos-mas-vendidos` | Muestra los cinco productos más vendidos. |
 | 2 | `GET /consultas/ventas-por-dia` | Consulta las ventas totales por día. |
@@ -232,7 +233,7 @@ docker compose ps
 
 ### 5.4 Servicios disponibles
 
-
+| Servicio | URL | Descripción |
 |---|---|---|
 | API (FastAPI) | http://localhost:8001 | Acceso a la API REST. |
 | Swagger | http://localhost:8001/docs | Documentación interactiva para probar los endpoints. |
