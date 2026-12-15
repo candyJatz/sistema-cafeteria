@@ -20,7 +20,10 @@ def consultar_empleado(id_empleado: int):
     empleado = models.obtener_empleado(id_empleado)
 
     if empleado is None:
-        raise HTTPException(status_code=404, detail="Empleado no encontrado")
+        raise HTTPException(
+            status_code=404,
+            detail="Empleado no encontrado"
+        )
 
     return empleado
 
@@ -28,8 +31,11 @@ def consultar_empleado(id_empleado: int):
 @router.post("/", status_code=201)
 def registrar_empleado(empleado: EmpleadoCreate):
     id_empleado = models.crear_empleado(
-        empleado.nombre, empleado.puesto, empleado.telefono
+        empleado.nombre,
+        empleado.puesto,
+        empleado.telefono
     )
+
     return {
         "mensaje": "Empleado registrado correctamente",
         "id_empleado": id_empleado
@@ -39,7 +45,10 @@ def registrar_empleado(empleado: EmpleadoCreate):
 @router.put("/{id_empleado}")
 def modificar_empleado(id_empleado: int, empleado: EmpleadoUpdate):
     resultado = models.actualizar_empleado(
-        id_empleado, empleado.nombre, empleado.puesto, empleado.telefono
+        id_empleado,
+        empleado.nombre,
+        empleado.puesto,
+        empleado.telefono
     )
 
     if resultado == 0:
@@ -48,7 +57,9 @@ def modificar_empleado(id_empleado: int, empleado: EmpleadoUpdate):
             detail="Empleado no encontrado o sin cambios"
         )
 
-    return {"mensaje": "Empleado actualizado correctamente"}
+    return {
+        "mensaje": "Empleado actualizado correctamente"
+    }
 
 
 @router.delete("/{id_empleado}")
@@ -56,6 +67,11 @@ def borrar_empleado(id_empleado: int):
     resultado = models.eliminar_empleado(id_empleado)
 
     if resultado == 0:
-        raise HTTPException(status_code=404, detail="Empleado no encontrado")
+        raise HTTPException(
+            status_code=404,
+            detail="Empleado no encontrado"
+        )
 
-    return {"mensaje": "Empleado eliminado correctamente"}
+    return {
+        "mensaje": "Empleado eliminado correctamente"
+    }

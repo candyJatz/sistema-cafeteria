@@ -6,8 +6,9 @@ USE cafeteria;
 CREATE TABLE clientes (
     id_cliente INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    telefono VARCHAR(15),
-    correo VARCHAR(100)
+    -- UNIQUE: no deja guardar dos clientes con el mismo telefono o correo
+    telefono VARCHAR(15) UNIQUE,
+    correo VARCHAR(100) UNIQUE
 );
 
 CREATE TABLE empleados (
@@ -36,7 +37,10 @@ CREATE TABLE pedidos (
         REFERENCES clientes(id_cliente),
 
     FOREIGN KEY (id_empleado)
-        REFERENCES empleados(id_empleado)
+        REFERENCES empleados(id_empleado),
+
+    -- el año debe tener 4 digitos
+    CHECK (YEAR(fecha) BETWEEN 1000 AND 9999)
 );
 
 

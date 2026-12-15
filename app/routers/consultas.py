@@ -1,5 +1,6 @@
+from typing import Optional
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Query
 
 from app.database import get_connection
 
@@ -11,6 +12,7 @@ router = APIRouter(
 
 
 def ejecutar(sql, params=()):
+
     conexion = get_connection()
 
     try:
@@ -38,16 +40,29 @@ def productos_mas_vendidos():
 
 # 2. Ventas totales por día
 @router.get("/ventas-por-dia")
-def ventas_por_dia():
-    return ejecutar("""
+def ventas_por_dia(
+    anio: Optional[int] = Query(
+        None, ge=1000, le=9999,
+        description="Año de 4 dígitos (ej. 2026)"
+    )
+):
+    # si mandan año, se filtra por ese año
+    filtro = ""
+    params = ()
+    if anio is not None:
+        filtro = "WHERE YEAR(p.fecha) = %s"
+        params = (anio,)
+
+    return ejecutar(f"""
         SELECT DATE(p.fecha) AS dia,
                COUNT(DISTINCT p.id_pedido) AS num_pedidos,
                SUM(d.cantidad * d.precio_unitario) AS venta_total
         FROM pedidos p
         JOIN detalle_pedido d ON d.id_pedido = p.id_pedido
+        {filtro}
         GROUP BY DATE(p.fecha)
         ORDER BY dia DESC
-    """)
+    """, params)
 
 
 # 3. Mejores clientes
@@ -100,7 +115,11 @@ def ingresos_por_categoria():
 # 6. Ticket completo de un pedido
 @router.get("/ticket/{id_pedido}")
 def ticket_pedido(id_pedido: int):
-    return ejecutar("""
+    # validacion del ticket: el id tiene que ser mayor que 0
+    if id_pedido <= 0:
+        raise HTTPException(status_code=400, detail="El id debe ser mayor que 0")
+
+    ticket = ejecutar("""
         SELECT p.id_pedido, p.fecha,
                c.nombre AS cliente,
                e.nombre AS atendio,
@@ -115,6 +134,12 @@ def ticket_pedido(id_pedido: int):
         JOIN productos pr ON pr.id_producto = d.id_producto
         WHERE p.id_pedido = %s
     """, (id_pedido,))
+
+    # si no hay pedido, error 404
+    if not ticket:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+
+    return ticket
 
 
 # 7. Clientes sin pedidos
@@ -162,13 +187,26 @@ def productos_sin_ventas():
 
 # 10. Ventas por mes
 @router.get("/ventas-por-mes")
-def ventas_por_mes():
-    return ejecutar("""
+def ventas_por_mes(
+    anio: Optional[int] = Query(
+        None, ge=1000, le=9999,
+        description="Año de 4 dígitos (ej. 2026)"
+    )
+):
+    # si mandan año, se filtra por ese año
+    filtro = ""
+    params = ()
+    if anio is not None:
+        filtro = "WHERE YEAR(p.fecha) = %s"
+        params = (anio,)
+
+    return ejecutar(f"""
         SELECT DATE_FORMAT(p.fecha, '%%Y-%%m') AS mes,
                COUNT(DISTINCT p.id_pedido) AS num_pedidos,
                SUM(d.cantidad * d.precio_unitario) AS venta_total
         FROM pedidos p
         JOIN detalle_pedido d ON d.id_pedido = p.id_pedido
+        {filtro}
         GROUP BY DATE_FORMAT(p.fecha, '%%Y-%%m')
         ORDER BY mes
-    """)
+    """, params)

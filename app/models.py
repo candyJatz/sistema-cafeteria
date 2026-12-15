@@ -1,7 +1,10 @@
-
 from typing import cast
 
 from app.database import get_connection
+
+
+class ConflictError(Exception):
+    pass
 
 
 # ============================================
@@ -35,6 +38,22 @@ def crear_cliente(nombre, telefono, correo):
     conexion = get_connection()
     try:
         with conexion.cursor() as cursor:
+            if correo is not None:
+                cursor.execute(
+                    "SELECT id_cliente FROM clientes WHERE correo = %s LIMIT 1",
+                    (correo,)
+                )
+                if cursor.fetchone() is not None:
+                    raise ConflictError("Ya existe un cliente con ese correo")
+
+            if telefono is not None:
+                cursor.execute(
+                    "SELECT id_cliente FROM clientes WHERE telefono = %s LIMIT 1",
+                    (telefono,)
+                )
+                if cursor.fetchone() is not None:
+                    raise ConflictError("Ya existe un cliente con ese teléfono")
+
             cursor.execute("""
                 INSERT INTO clientes (nombre, telefono, correo)
                 VALUES (%s, %s, %s)
@@ -49,6 +68,22 @@ def actualizar_cliente(id_cliente, nombre, telefono, correo):
     conexion = get_connection()
     try:
         with conexion.cursor() as cursor:
+            if correo is not None:
+                cursor.execute(
+                    "SELECT id_cliente FROM clientes WHERE correo = %s AND id_cliente <> %s LIMIT 1",
+                    (correo, id_cliente)
+                )
+                if cursor.fetchone() is not None:
+                    raise ConflictError("Ya existe otro cliente con ese correo")
+
+            if telefono is not None:
+                cursor.execute(
+                    "SELECT id_cliente FROM clientes WHERE telefono = %s AND id_cliente <> %s LIMIT 1",
+                    (telefono, id_cliente)
+                )
+                if cursor.fetchone() is not None:
+                    raise ConflictError("Ya existe otro cliente con ese teléfono")
+
             cursor.execute("""
                 UPDATE clientes
                 SET nombre = %s, telefono = %s, correo = %s
@@ -134,6 +169,16 @@ def eliminar_producto(id_producto):
     conexion = get_connection()
     try:
         with conexion.cursor() as cursor:
+            cursor.execute(
+                "SELECT COUNT(*) AS total FROM detalle_pedido WHERE id_producto = %s",
+                (id_producto,)
+            )
+            fila = cast(dict, cursor.fetchone())
+            if fila and fila["total"] > 0:
+                raise ConflictError(
+                    "No se puede eliminar el producto porque tiene pedidos asociados"
+                )
+
             cursor.execute(
                 "DELETE FROM productos WHERE id_producto = %s",
                 (id_producto,)

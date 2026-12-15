@@ -1,7 +1,7 @@
-
 from fastapi import APIRouter, HTTPException
 
 from app import models
+from app.models import ConflictError
 from app.schemas import ProductoCreate, ProductoUpdate
 
 
@@ -85,7 +85,10 @@ def modificar_producto(id_producto: int, producto: ProductoUpdate):
 
 @router.delete("/{id_producto}")
 def borrar_producto(id_producto: int):
-    resultado = models.eliminar_producto(id_producto)
+    try:
+        resultado = models.eliminar_producto(id_producto)
+    except ConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error))
 
     if resultado == 0:
         raise HTTPException(

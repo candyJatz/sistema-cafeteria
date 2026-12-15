@@ -1,5 +1,5 @@
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional
 
 
@@ -12,11 +12,39 @@ class ClienteCreate(BaseModel):
     telefono: Optional[str] = Field(default=None, max_length=15)
     correo: Optional[str] = Field(default=None, max_length=100)
 
+    # corrige las mayusculas del nombre
+    @field_validator("nombre")
+    @classmethod
+    def nombre_mayusculas(cls, nombre):
+        return nombre.strip().title()
+
+    # el correo siempre en minusculas
+    @field_validator("correo")
+    @classmethod
+    def correo_minusculas(cls, correo):
+        if correo:
+            return correo.strip().lower()
+        return correo
+
 
 class ClienteUpdate(BaseModel):
     nombre: str = Field(..., min_length=2, max_length=100)
     telefono: Optional[str] = Field(default=None, max_length=15)
     correo: Optional[str] = Field(default=None, max_length=100)
+
+    # corrige las mayusculas del nombre
+    @field_validator("nombre")
+    @classmethod
+    def nombre_mayusculas(cls, nombre):
+        return nombre.strip().title()
+
+    # el correo siempre en minusculas
+    @field_validator("correo")
+    @classmethod
+    def correo_minusculas(cls, correo):
+        if correo:
+            return correo.strip().lower()
+        return correo
 
 
 # ============================================

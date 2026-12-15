@@ -1,7 +1,7 @@
-
 from fastapi import APIRouter, HTTPException
 
 from app import models
+from app.models import ConflictError
 from app.schemas import ClienteCreate, ClienteUpdate
 
 
@@ -43,11 +43,14 @@ def consultar_cliente(id_cliente: int):
 
 @router.post("/", status_code=201)
 def registrar_cliente(cliente: ClienteCreate):
-    id_cliente = models.crear_cliente(
-        cliente.nombre,
-        cliente.telefono,
-        cliente.correo
-    )
+    try:
+        id_cliente = models.crear_cliente(
+            cliente.nombre,
+            cliente.telefono,
+            cliente.correo
+        )
+    except ConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error))
 
     return {
         "mensaje": "Cliente registrado correctamente",
@@ -61,12 +64,15 @@ def registrar_cliente(cliente: ClienteCreate):
 
 @router.put("/{id_cliente}")
 def modificar_cliente(id_cliente: int, cliente: ClienteUpdate):
-    resultado = models.actualizar_cliente(
-        id_cliente,
-        cliente.nombre,
-        cliente.telefono,
-        cliente.correo
-    )
+    try:
+        resultado = models.actualizar_cliente(
+            id_cliente,
+            cliente.nombre,
+            cliente.telefono,
+            cliente.correo
+        )
+    except ConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error))
 
     if resultado == 0:
         raise HTTPException(
